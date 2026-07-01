@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Secrets / local environment
+.env
+.env.*
+
+# Databases / local state
+/data/*.db
+/data/*.sqlite
+/data/*.sqlite3
+*.db
+*.sqlite
+*.sqlite3
+/storage/
+
+# Build outputs
+/dist/
+/build/
+client/dist/
+server/dist/
+coverage/
+
+# Logs / temp
+*.log
+logs/
+*.tmp
+reports/*.tmp
+.DS_Store
+
+# Agent/local backup artifacts
+.hermes-backups/
+backups/
+artifacts/
+*.bak
+*.bak-*
+
+# Generated imports/exports and large audit artifacts
+exports/
+import/
+csv/
+*.csv
+*.tar.gz
+*.zip
+*.gz
+
+# Large root-level media/data drops; keep app assets under public/ or client/src/
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.svg
+/*.txt
+
+# Generated audit/report data files (markdown reports may be tracked selectively)
+OHMX_*.csv
+OHMX_*.json
+reports/*.json
+reports/local_versions/
+ohmx_csv_cleanup_*_output/
+
+# Cleanup quarantine / generated QA artifacts
+.cleanup-quarantine/
+screenshots/
+playwright-report/
+test-results/
+
+# Local Hermes/session artifacts
+my-session.json

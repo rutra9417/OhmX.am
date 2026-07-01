@@ -1,0 +1,43 @@
+{
+  "baseUrl": "http://127.0.0.1:5176",
+  "login": "ok",
+  "visibleLists": {
+    "brands": "Найдено: 38",
+    "categories": "Найдено: 89",
+    "products": "Найдено: 25"
+  },
+  "created": {
+    "brandEditUrl": "http://127.0.0.1:5176/admin/brands/228/edit",
+    "brandVisibleInList": true,
+    "categoryEditUrl": "http://127.0.0.1:5176/admin/categories/508/edit",
+    "categoryVisibleInList": true,
+    "productEditUrl": "http://127.0.0.1:5176/admin/products/113/edit",
+    "productVisibleInList": true
+  },
+  "import": {
+    "templateDownloadedTo": "/home/art/.openclaw/workspace/OhmX.am/import/ui-downloads/ohmx-products-template-from-ui.csv",
+    "previewVisible": true,
+    "resultText": "Импорт завершён. Created: 0, Updated: 3, Errors: 0",
+    "importedProductVisibleInList": true,
+    "importedProductStockChip": "stock 17",
+    "importedProductDetail": {
+      "sku": "CSV-LEGRAND-001",
+      "name_ru": "Legrand Mosaic розетка",
+      "price_amd": "14500",
+      "brand": "Legrand",
+      "category": "Серии Legrand",
+      "features": [
+        {
+          "name": "Серия",
+          "value": "Mosaic",
+          "unit": ""
+        },
+        {
+          "name": "Ток",
+          "value": "16",
+          "unit": "A"
+        }
+      ]
+    }
+  }
+}

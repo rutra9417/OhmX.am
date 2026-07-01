@@ -1,0 +1,36 @@
+{
+  "name": "ohmx-am-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "seed": "tsx src/seed.ts",
+    "db:reset": "SEED_FORCE=1 tsx src/seed.ts --force",
+    "categories:reset:legacy": "tsx src/cli/resetCategoriesFromLegacyCsv.ts",
+    "categories:rebuild:main-fixed": "tsx src/cli/rebuildCatalogFromMainFixedCsv.ts",
+    "categories:assign-subcategory-images": "tsx src/cli/assignSubcategoryImagesFromProducts.ts",
+    "categories:fix-switches-structure": "tsx src/cli/fixSwitchesCategoryStructure.ts",
+    "categories:compact": "tsx src/cli/compactCatalogCategories.ts",
+    "import:normalize": "tsx src/cli/normalizeImportCsv.ts",
+    "import:categories": "tsx src/cli/extractImportCategories.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "cors": "^2.8.5",
+    "csv-parse": "^6.2.1",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.1",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3"
+  }
+}
