@@ -1,0 +1,16 @@
+{
+  "input": "/home/art/.openclaw/workspace/OhmX.am/main_fixed_category_subcategory.csv",
+  "output": "/home/art/.openclaw/workspace/OhmX.am/data/imports/real/main_fixed_category_subcategory.normalized.csv",
+  "mapping": "/home/art/.openclaw/workspace/OhmX.am/data/imports/templates/category-mapping.rules.json",
+  "totalRows": 5330,
+  "normalizedRows": 5330,
+  "rowsWithMissingSku": 13,
+  "rowsWithMissingName": 0,
+  "rowsWithMissingBrand": 36,
+  "rowsWithUnmappedCategory": 0,
+  "unknownSourceHeaders": [],
+  "unmappedCategories": {},
+  "mappingStatusCounts": {
+    "explicit": 5330
+  }
+}

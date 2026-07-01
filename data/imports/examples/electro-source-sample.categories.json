@@ -1,0 +1,19 @@
+{
+  "input": "/home/art/.openclaw/workspace/OhmX.am/data/imports/examples/electro-source-sample.csv",
+  "totalRows": 3,
+  "distinctCategories": 3,
+  "categories": [
+    {
+      "sourceCategory": "Нестандартная категория поставщика",
+      "count": 1
+    },
+    {
+      "sourceCategory": "Электрическое отопление DEVI",
+      "count": 1
+    },
+    {
+      "sourceCategory": "Электроустановочные изделия Legrand",
+      "count": 1
+    }
+  ]
+}

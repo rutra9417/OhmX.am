@@ -1,0 +1,179 @@
+{
+  "version": 2,
+  "lastUpdated": "2026-06-08",
+  "description": "Профессиональные настройки калькулятора электрического тёплого пола v2. Улучшенная совместимость, точные расчёты, специфичные рекомендации термостатов для тёплого пола, поддержка контакторов при нагрузке >16A, отображение количества контуров и шага укладки, финальный выбор бренда для проекта.",
+  "voltage": 220,
+  "safetyFactor": 1.1,
+
+  "powerPresetsWm2": {
+    "bathroom": { "comfort_floor": 150, "additional_heating": 170, "main_heating": 200, "local_zone": 150, "sourceNote": "Рекомендации производителей + СП 50.13330. Для влажных зон можно +10-20 Вт/м²" },
+    "kitchen": { "comfort_floor": 140, "additional_heating": 160, "main_heating": 190, "local_zone": 140, "sourceNote": "Стандарт для кухни с возможным использованием под плитку" },
+    "living_room": { "comfort_floor": 130, "additional_heating": 150, "main_heating": 180, "local_zone": 130, "sourceNote": "Комфортный обогрев без основного отопления" },
+    "bedroom": { "comfort_floor": 120, "additional_heating": 140, "main_heating": 170, "local_zone": 120, "sourceNote": "Минимальная мощность для спальни" },
+    "balcony": { "comfort_floor": 170, "additional_heating": 190, "main_heating": 220, "local_zone": 170, "sourceNote": "Повышенная мощность из-за высоких теплопотерь. Обязательна теплоизоляция" },
+    "corridor": { "comfort_floor": 130, "additional_heating": 150, "main_heating": 180, "local_zone": 130 },
+    "local_zone": { "comfort_floor": 140, "additional_heating": 160, "main_heating": 190, "local_zone": 140 },
+    "other": { "comfort_floor": 140, "additional_heating": 160, "main_heating": 190, "local_zone": 140 }
+  },
+
+  "coveringCompatibility": {
+    "tile": { "cable": true, "mat": true, "maxPowerWm2": 220, "maxFloorTempC": 29, "thinSystemPreferred": false, "recommendedForMainHeating": true, "note": "Идеально подходит. Можно кабель в стяжку или мат в клеевой слой." },
+    "porcelain": { "cable": true, "mat": true, "maxPowerWm2": 220, "maxFloorTempC": 29, "thinSystemPreferred": false, "recommendedForMainHeating": true, "note": "Керамогранит — отличный выбор для тёплого пола." },
+    "stone": { "cable": true, "mat": true, "maxPowerWm2": 220, "maxFloorTempC": 29, "thinSystemPreferred": false, "recommendedForMainHeating": true },
+    "laminate": { "cable": true, "mat": false, "maxPowerWm2": 150, "maxFloorTempC": 27, "thinSystemPreferred": false, "recommendedForMainHeating": false, "note": "Обязательно используйте терморегулятор с датчиком пола. Не превышайте 27°C." },
+    "vinyl": { "cable": true, "mat": false, "maxPowerWm2": 140, "maxFloorTempC": 26, "thinSystemPreferred": false, "recommendedForMainHeating": false, "note": "Строго проверяйте паспорт покрытия. Максимум 26°C." },
+    "engineered_wood": { "cable": true, "mat": false, "maxPowerWm2": 140, "maxFloorTempC": 27, "thinSystemPreferred": false, "recommendedForMainHeating": false, "note": "Требует профессионального расчёта пирога пола." },
+    "other": { "cable": true, "mat": false, "maxPowerWm2": 150, "maxFloorTempC": 27, "thinSystemPreferred": false, "note": "Совместимость требует подтверждения по паспорту производителя покрытия." }
+  },
+
+  "substrateCompatibility": {
+    "concrete_screed": { "cable": true, "mat": true, "minScreedThicknessMm": 30, "note": "Классический вариант. Кабель в стяжку или мат в клей." },
+    "tile_adhesive": { "cable": false, "mat": true, "note": "Только нагревательные маты в тонкий слой клея (3-5 мм)." },
+    "old_tile": { "cable": false, "mat": true, "note": "Мат поверх старой плитки в клеевой слой — оптимально." },
+    "wood": { "cable": false, "mat": false, "note": "Деревянное основание требует специального проектного решения." },
+    "insulation_board": { "cable": true, "mat": true, "note": "Отличный вариант. Рекомендуется при основном отоплении." },
+    "other": { "cable": true, "mat": true, "note": "Основание необходимо проверить перед выбором системы." }
+  },
+
+  "cableLinearPowerOptions": [10, 12, 15, 18, 20],
+  "allowedCableSpacingCm": [7.5, 10, 12.5, 15, 17.5, 20],
+
+  "matDefaults": {
+    "typicalSpacingCm": 10,
+    "powerRangeWm2": [100, 200],
+    "preferredForThinLayer": true,
+    "note": "Маты обычно имеют фиксированную мощность и шаг ~10 см."
+  },
+
+  "mountingTape": {
+    "rowSpacingM": 0.5,
+    "wasteFactor": 1.1,
+    "minMeters": 2,
+    "calculationNote": "Примерная длина монтажной ленты = (площадь / шаг_рядов) × 1.1"
+  },
+
+  "accessoryRules": {
+    "thermostat": {
+      "required": true,
+      "specificForUnderfloor": true,
+      "query": [
+        "терморегулятор для теплого пола",
+        "термостат теплого пола",
+        "devireg",
+        "oj",
+        "терморегулятор devireg",
+        "терморегулятор oj",
+        "терморегулятор с датчиком пола",
+        "underfloor heating thermostat",
+        "теплый пол терморегулятор"
+      ],
+      "excludeQuery": [
+        "комнатный термостат",
+        "термостат для радиаторов",
+        "air thermostat",
+        "термостат без датчика пола"
+      ],
+      "note": "Только термостаты, предназначенные для управления тёплым полом (с поддержкой датчика пола)."
+    },
+    "floorSensor": {
+      "required": true,
+      "query": ["датчик пола", "floor sensor", "датчик температуры пола"]
+    },
+    "corrugatedTube": {
+      "required": true,
+      "query": ["гофра", "гофротруб", "гофрированная труба", "corrugated tube"]
+    },
+    "protection": {
+      "required": true,
+      "query": ["узо", "дифавтомат", "автоматический выключатель"]
+    },
+    "mountingTape": {
+      "requiredForCable": true,
+      "query": ["монтажная лента", "крепежная лента", "лента для теплого пола"]
+    },
+    "contactor": {
+      "requiredWhenCurrentOverA": 16,
+      "query": ["контактор", "силовой контактор", "контактор для теплого пола"],
+      "note": "При нагрузке свыше 16А обязательно использовать контактор соответствующей мощности + термостат с управлением контактором."
+    }
+  },
+
+  "calculationRules": {
+    "cableLengthFormula": "area * targetPowerWm2 / linearPowerWpm",
+    "spacingCmFormula": "(linearPowerWpm * 100) / targetPowerWm2",
+    "numberOfCircuits": {
+      "maxPowerPerCircuitW": 3500,
+      "maxLengthPerCircuitM": 120,
+      "default": 1,
+      "note": "Обычно 1 контур на помещение. При превышении — делить на несколько контуров."
+    },
+    "currentCalculation": "totalPowerW / voltage",
+    "showLayingStep": true,
+    "showNumberOfCircuits": true,
+    "roundSpacingToAllowed": true
+  },
+
+  "warningTexts": {
+    "NO_SHORTEN_CABLE": "Нагревательный кабель нельзя укорачивать. Выбирайте заводскую длину и мощность.",
+    "NO_STATIONARY_FURNITURE": "Не укладывайте кабель или мат под стационарную мебель, ванну, кухонный гарнитур и технику без вентиляционного зазора.",
+    "NO_CROSSING": "Кабель нельзя пересекать и укладывать витками вплотную друг к другу.",
+    "STEP_OUT_OF_RANGE": "Рассчитанный шаг укладки выходит за допустимый диапазон.",
+    "HEAT_LOSS_REQUIRED": "Для основного отопления обязателен отдельный расчёт теплопотерь помещения.",
+    "ELECTRICIAN_REQUIRED": "Финальное подключение выполняет только квалифицированный электрик.",
+    "WET_ZONE_RCD": "Во влажных зонах обязательно УЗО/дифавтомат и правильный монтаж датчика.",
+    "COVERING_LIMIT": "Целевая мощность выше рекомендованной. Максимальная температура пола — {{maxFloorTemp}}°C.",
+    "MAIN_HEATING_CALC_NEEDED": "При использовании как основного отопления необходим профессиональный расчёт теплопотерь.",
+    "SENSOR_PLACEMENT": "Датчик пола укладывается в гофре между витками кабеля на расстоянии 50–100 см от стены.",
+    "INSULATION_RECOMMENDED": "При основном отоплении и на балконах настоятельно рекомендуется дополнительная теплоизоляция.",
+    "THIN_LAYER_ONLY": "Для данного покрытия/основания рекомендуется использовать нагревательный мат, а не свободный кабель.",
+    "HIGH_LOAD_CONTACTOR": "Нагрузка превышает 16А. Обязательно используйте силовой контактор соответствующей мощности.",
+    "THERMOSTAT_SPECIFIC": "Используйте только терморегуляторы, предназначенные для управления тёплым полом."
+  },
+
+  "displayRules": {
+    "afterCalculationShow": [
+      "heatedArea", "totalPower", "powerDensity", "numberOfCircuits", "layingStepCm", "recommendedLinearPower", "totalCableLength"
+    ],
+    "numberOfCircuitsLabel": "Количество укладываемых контуров",
+    "layingStepLabel": "Шаг укладки кабеля"
+  },
+
+  "brandSelection": {
+    "enabled": true,
+    "question": "Каким брендам рассчитать проект и предоставить список?",
+    "multiSelect": false,
+    "note": "Выбор бренда влияет на рекомендации конкретных товаров, термостатов и комплектующих.",
+    "options": [
+      {
+        "id": "devi",
+        "name": "Devi (Danfoss)",
+        "shortName": "Devi",
+        "queryForProducts": ["devi", "devireg", "devi кабель", "devi мат", "devi теплый пол"],
+        "strengths": "Премиум-качество, отличные термостаты серии Devireg, длительная гарантия, высокая надёжность",
+        "recommendedFor": ["tile", "porcelain", "stone", "balcony"],
+        "preferredThermostats": ["devireg"],
+        "note": "Лучший выбор для тех, кто хочет максимальное качество и удобство управления."
+      },
+      {
+        "id": "fenix",
+        "name": "Fenix",
+        "shortName": "Fenix",
+        "queryForProducts": ["fenix", "fenix кабель", "fenix мат", "fenix теплый пол"],
+        "strengths": "Отличное соотношение цена/качество, надёжные нагревательные маты и кабели, хорошая репутация",
+        "recommendedFor": ["tile", "laminate", "engineered_wood"],
+        "preferredThermostats": ["oj", "fenix"],
+        "note": "Оптимальный выбор по цене и качеству для большинства жилых помещений."
+      },
+      {
+        "id": "hif",
+        "name": "HIF",
+        "shortName": "HIF",
+        "queryForProducts": ["hif", "hif теплый пол", "hif кабель", "hif мат"],
+        "strengths": "Бюджетный сегмент с достойными характеристиками, хороший выбор для экономичных решений",
+        "recommendedFor": ["tile"],
+        "preferredThermostats": ["generic_floor"],
+        "note": "Подходит, когда важна экономия при сохранении базового качества."
+      }
+    ]
+  }
+}

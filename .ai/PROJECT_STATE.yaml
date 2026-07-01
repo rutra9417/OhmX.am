@@ -1,0 +1,15 @@
+last_active_agent: gpt-5.5 (openai)
+last_updated: "2026-06-24T06:25:00+04:00"
+current_phase: HOME_MENU_CATEGORIES_FIX_VERIFIED
+pending_phases:
+  - storage_public_private_access_scoping
+layout_root_cause: "homepage category block was driven by householdMenu grouping instead of canonical publicCategories, causing menu drift on the home page"
+build_status: pass_client_build
+test_status: not_run
+lint_status: not_run
+visual_qa_status: pass_local_8081_and_tailnet_8443
+notes:
+  - "Homepage menu now renders canonical publicCategories with householdMenu used only for contextual labels and related chips."
+  - "Verified on http://127.0.0.1:8081/?v=home-menu-fix-20260624 and https://rutra.tail2e6ad4.ts.net:8443/?v=home-menu-fix-20260624."
+  - "Browser DOM shows 8 category cards and h2 'Категории каталога'; browser console has no JS errors."
+  - "No deploy/prod/DB changes; rebuilt client dist only."

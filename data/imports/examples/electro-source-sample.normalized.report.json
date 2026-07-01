@@ -1,0 +1,19 @@
+{
+  "input": "/home/art/.openclaw/workspace/OhmX.am/data/imports/examples/electro-source-sample.csv",
+  "output": "/home/art/.openclaw/workspace/OhmX.am/data/imports/examples/electro-source-sample.normalized.csv",
+  "mapping": "/home/art/.openclaw/workspace/OhmX.am/data/imports/templates/category-mapping.rules.json",
+  "totalRows": 3,
+  "normalizedRows": 3,
+  "rowsWithMissingSku": 0,
+  "rowsWithMissingName": 0,
+  "rowsWithMissingBrand": 0,
+  "rowsWithUnmappedCategory": 1,
+  "unknownSourceHeaders": [],
+  "unmappedCategories": {
+    "Нестандартная категория поставщика": 1
+  },
+  "mappingStatusCounts": {
+    "mapped": 2,
+    "unmapped": 1
+  }
+}
