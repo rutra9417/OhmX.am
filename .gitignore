@@ -67,5 +67,7 @@ screenshots/
 playwright-report/
 test-results/
 
-# Local Hermes/session artifacts
+# Local SQLite runtime sidecars / private sessions
+data/*.db-shm
+data/*.db-wal
 my-session.json
